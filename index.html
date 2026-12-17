@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HCMC Pocket" />
+  <meta name="theme-color" content="#F4F5F7" id="metaThemeColor" />
+  <title>Saigon Pocket — Guide HCMC</title>
+  <!-- Inline SVG Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230F172A'/%3E%3Cpath d='M90 36c-22.1 0-40 17.9-40 40 0 28.5 40 68 40 68s40-39.5 40-68c0-22.1-17.9-40-40-40zm0 54c-7.7 0-14-6.3-14-14s6.3-14 14-14 14 6.3 14 14-6.3 14-14 14z' fill='%236366F1'/%3E%3Ccircle cx='90' cy='76' r='6' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Cpath d='M32 12c-8.3 0-15 6.7-15 15 0 10.7 15 25 15 25s15-14.3 15-25c0-8.3-6.7-15-15-15zm0 20.5c-3 0-5.5-2.5-5.5-5.5s2.5-5.5 5.5-5.5 5.5 2.5 5.5 5.5-2.5 5.5-5.5 5.5z' fill='%236366F1'/%3E%3C/svg%3E" />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEMES (Light sunlight-first + Dark evening mode)
+       ========================================================================== */
+    :root {
+      --bg: #F4F5F7;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --surface-hover: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.16);
+      --header-bg: rgba(244, 245, 247, 0.92);
+
+      /* Category Accents */
+      --cat-streetwear: #4F46E5;
+      --cat-streetwear-bg: #EEF2FF;
+      --cat-malls: #D97706;
+      --cat-malls-bg: #FEF3C7;
+      --cat-visites: #059669;
+      --cat-visites-bg: #D1FAE5;
+      --cat-sorties: #E11D48;
+      --cat-sorties-bg: #FFE4E6;
+      --cat-custom: #0284C7;
+      --cat-custom-bg: #E0F2FE;
+
+      --primary: #0F172A;
+      --primary-text: #FFFFFF;
+      --maps-bg: #0F172A;
+      --maps-text: #FFFFFF;
+      --copy-bg: #F1F5F9;
+      --copy-text: #0F172A;
+      --toast-bg: #0F172A;
+      --toast-text: #FFFFFF;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+      --success: #16A34A;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #131C31;
+      --surface-subtle: #1A2540;
+      --surface-hover: #212E4D;
+      --border: #24324E;
+      --border-strong: #334569;
+      --text: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.55);
+      --header-bg: rgba(11, 17, 32, 0.92);
+
+      --cat-streetwear: #818CF8;
+      --cat-streetwear-bg: rgba(99, 102, 241, 0.18);
+      --cat-malls: #FBBF24;
+      --cat-malls-bg: rgba(245, 158, 11, 0.18);
+      --cat-visites: #34D399;
+      --cat-visites-bg: rgba(16, 185, 129, 0.18);
+      --cat-sorties: #FB7185;
+      --cat-sorties-bg: rgba(244, 63, 94, 0.18);
+      --cat-custom: #38BDF8;
+      --cat-custom-bg: rgba(14, 165, 233, 0.18);
+
+      --primary: #F8FAFC;
+      --primary-text: #0B1120;
+      --maps-bg: #6366F1;
+      --maps-text: #FFFFFF;
+      --copy-bg: #1E293B;
+      --copy-text: #F8FAFC;
+      --toast-bg: #F8FAFC;
+      --toast-text: #0B1120;
+      --danger: #F87171;
+      --danger-bg: rgba(239, 68, 68, 0.18);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding-bottom: calc(96px + var(--safe-bottom));
+      overscroll-behavior-y: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Prevent iOS Safari auto-zoom on focus */
+    input, textarea, select {
+      font-size: 16px !important;
+    }
+
+    /* ==========================================================================
+       STICKY HEADER & FILTERS
+       ========================================================================== */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding-top: var(--safe-top);
+    }
+
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px 8px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    .icon-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    /* Collapsible Search Bar */
+    .search-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.22s ease, opacity 0.18s ease, padding 0.2s ease;
+    }
+
+    .search-wrap.open {
+      max-height: 60px;
+      opacity: 1;
+      padding: 4px 16px 10px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 38px 0 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cat-streetwear);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* Horizontal Scrollable Filter Rows */
+    .filter-container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .scroll-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 4px 16px 8px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill:active {
+      transform: scale(0.95);
+    }
+
+    .cat-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .cat-pill .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .cat-pill.active[data-cat="all"] {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .cat-pill.active[data-cat="streetwear"] {
+      background: var(--cat-streetwear);
+      color: #FFFFFF;
+      border-color: var(--cat-streetwear);
+    }
+
+    .cat-pill.active[data-cat="malls"] {
+      background: var(--cat-malls);
+      color: #FFFFFF;
+      border-color: var(--cat-malls);
+    }
+
+    .cat-pill.active[data-cat="visites"] {
+      background: var(--cat-visites);
+      color: #FFFFFF;
+      border-color: var(--cat-visites);
+    }
+
+    .cat-pill.active[data-cat="sorties"] {
+      background: var(--cat-sorties);
+      color: #FFFFFF;
+      border-color: var(--cat-sorties);
+    }
+
+    .cat-pill.active[data-cat="custom"] {
+      background: var(--cat-custom);
+      color: #FFFFFF;
+      border-color: var(--cat-custom);
+    }
+
+    .cat-pill.active .dot {
+      background: #FFFFFF !important;
+    }
+
+    .cat-pill.active .badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+    }
+
+    /* Second Row: Street Mode (Zones + À faire toggle) */
+    .street-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 16px 10px;
+    }
+
+    .zone-scroll {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .zone-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .zone-pill {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .zone-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .todo-chip {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .todo-chip.active {
+      background: var(--cat-visites);
+      color: #FFFFFF;
+      border-color: var(--cat-visites);
+    }
+
+    /* ==========================================================================
+       MAIN LIST & CARDS
+       ========================================================================== */
+    .main-content {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 12px 14px 24px;
+    }
+
+    .list-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .card.is-done {
+      opacity: 0.62;
+      background: var(--surface-subtle);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* 44x44px Thumb-Friendly Circular Touch Checkbox */
+    .check-btn {
+      width: 44px;
+      height: 44px;
+      margin: -4px 0 -4px -4px;
+      flex-shrink: 0;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .check-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: all 0.16s ease;
+    }
+
+    .card.is-done .check-circle {
+      background: var(--success);
+      border-color: var(--success);
+      color: #FFFFFF;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .card.is-done .card-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .tag-streetwear { background: var(--cat-streetwear-bg); color: var(--cat-streetwear); }
+    .tag-malls { background: var(--cat-malls-bg); color: var(--cat-malls); }
+    .tag-visites { background: var(--cat-visites-bg); color: var(--cat-visites); }
+    .tag-sorties { background: var(--cat-sorties-bg); color: var(--cat-sorties); }
+
+    .delete-btn {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--danger-bg);
+      color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .cat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dist-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--surface-hover);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .custom-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cat-custom);
+      background: var(--cat-custom-bg);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .card-tip {
+      margin: 7px 0 0;
+      font-size: 13px;
+      line-height: 1.38;
+      color: var(--text-secondary);
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .btn-action {
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-maps {
+      background: var(--maps-bg);
+      color: var(--maps-text);
+    }
+
+    .btn-copy {
+      background: var(--copy-bg);
+      color: var(--copy-text);
+      border-color: var(--border);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+    }
+
+    .btn-reset {
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       FLOATING ACTION BUTTON (+)
+       ========================================================================== */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: calc(18px + var(--safe-bottom));
+      z-index: 45;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: var(--cat-streetwear);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.42);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .fab:active {
+      transform: scale(0.92);
+    }
+
+    /* ==========================================================================
+       BOTTOM SHEET MODAL (iOS Style)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 600px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+      padding: 10px 18px calc(22px + var(--safe-bottom));
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 5px;
+      border-radius: var(--radius-full);
+      background: var(--border-strong);
+      margin: 0 auto 12px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .sheet-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-hover);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .paste-hero-btn {
+      width: 100%;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--cat-streetwear);
+      background: var(--cat-streetwear-bg);
+      color: var(--cat-streetwear);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .paste-hero-btn:active {
+      transform: scale(0.98);
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--cat-streetwear);
+      background: var(--surface);
+    }
+
+    textarea.form-control {
+      min-height: 68px;
+      resize: vertical;
+      line-height: 1.35;
+    }
+
+    .parsed-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cat-visites);
+      margin-top: 5px;
+      display: none;
+    }
+
+    .parsed-status.visible {
+      display: block;
+    }
+
+    .pill-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pick-pill {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pick-pill.selected {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .submit-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--cat-streetwear);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Accordion & Sync inside Modal */
+    .sheet-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 18px 0 14px;
+    }
+
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 12px 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .accordion.open .accordion-body {
+      display: block;
+    }
+
+    .accordion.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body ol {
+      margin: 0 0 10px;
+      padding-left: 18px;
+    }
+
+    .accordion-body li {
+      margin-bottom: 5px;
+    }
+
+    .secondary-full-btn {
+      width: 100%;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .secondary-full-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + var(--safe-bottom));
+      transform: translate(-50%, 120px);
+      z-index: 80;
+      background: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 11px 16px;
+      border-radius: var(--radius-full);
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .toast.visible {
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    .toast-action {
+      border: none;
+      background: var(--cat-streetwear);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- STICKY HEADER & FILTERS -->
+  <header class="sticky-top">
+    <div class="header-bar">
+      <div class="brand">
+        <h1 class="brand-title">HCMC Pocket</h1>
+        <div class="brand-sub">Base : Chợ Bến Thành</div>
+      </div>
+      <div class="header-actions">
+        <div class="progress-pill" id="progressPill">0 / 30 faits</div>
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Rechercher" title="Rechercher">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Changer de thème" title="Mode jour / nuit">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search -->
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="searchInput" class="search-input" placeholder="Nom, tag, rue, astuce..." autocomplete="off" />
+        <button type="button" id="searchClearBtn" class="search-clear" aria-label="Effacer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="filter-container">
+      <div class="scroll-row" id="catRow" role="tablist">
+        <button class="cat-pill active" data-cat="all">Tout</button>
+        <button class="cat-pill" data-cat="streetwear"><span class="dot" style="background:var(--cat-streetwear)"></span>Streetwear</button>
+        <button class="cat-pill" data-cat="malls"><span class="dot" style="background:var(--cat-malls)"></span>Malls</button>
+        <button class="cat-pill" data-cat="visites"><span class="dot" style="background:var(--cat-visites)"></span>Visites</button>
+        <button class="cat-pill" data-cat="sorties"><span class="dot" style="background:var(--cat-sorties)"></span>Sorties</button>
+        <button class="cat-pill" data-cat="custom" id="customCatPill" style="display:none"><span class="dot" style="background:var(--cat-custom)"></span>Mes ajouts <span class="badge" id="customCountBadge">0</span></button>
+      </div>
+
+      <!-- Street Mode Row: Zones + À faire -->
+      <div class="street-row">
+        <div class="zone-scroll" id="zoneRow">
+          <button class="zone-pill active" data-zone="all">Toutes zones</button>
+          <button class="zone-pill" data-zone="walk_d1">À pied D1</button>
+          <button class="zone-pill" data-zone="lvs">Boucle Lê Văn Sỹ</button>
+          <button class="zone-pill" data-zone="grab">Grab / Excu</button>
+        </div>
+        <button class="todo-chip" id="todoToggleBtn" aria-pressed="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          À faire
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CARDS LIST -->
+  <main class="main-content">
+    <div class="list-meta">
+      <span id="visibleCountLabel">30 spots</span>
+      <span id="activeZoneHint">Depuis Bến Thành</span>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+
+  <!-- FLOATING "+" BUTTON -->
+  <button class="fab" id="openAddModalBtn" aria-label="Ajouter un spot" title="Ajouter un spot">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+  </button>
+
+  <!-- BOTTOM SHEET MODAL: ADD / EDIT SPOT + SHORTCUTS + SYNC -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 class="sheet-title" id="sheetTitle">Ajouter un spot</h2>
+        <button class="sheet-close" id="closeModalBtn" aria-label="Fermer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="paste-hero-btn" id="pasteMapsBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        Coller depuis Google Maps
+      </button>
+
+      <form id="spotForm">
+        <input type="hidden" id="editSpotId" value="" />
+        <input type="hidden" id="parsedMapsUrl" value="" />
+
+        <div class="form-group">
+          <label class="form-label" for="rawPasteInput">Lien ou texte partagé depuis Google Maps</label>
+          <textarea id="rawPasteInput" class="form-control" placeholder="Colle ici le lien maps.app.goo.gl ou le texte partagé..."></textarea>
+          <div class="parsed-status" id="parsedStatus"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="spotNameInput">Nom du spot *</label>
+          <input type="text" id="spotNameInput" class="form-control" placeholder="Ex : Café caché D1, Friperie..." required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="spotAddressInput">Adresse (pour copier dans Grab)</label>
+          <input type="text" id="spotAddressInput" class="form-control" placeholder="Ex : 42 Lý Tự Trọng, Quận 1, TP.HCM" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Catégorie</label>
+          <div class="pill-picker" id="formCatPicker">
+            <button type="button" class="pick-pill selected" data-val="streetwear">Streetwear</button>
+            <button type="button" class="pick-pill" data-val="malls">Malls</button>
+            <button type="button" class="pick-pill" data-val="visites">Visites</button>
+            <button type="button" class="pick-pill" data-val="sorties">Sorties</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Zone</label>
+          <div class="pill-picker" id="formZonePicker">
+            <button type="button" class="pick-pill selected" data-val="walk_d1">À pied D1</button>
+            <button type="button" class="pick-pill" data-val="lvs">Lê Văn Sỹ</button>
+            <button type="button" class="pick-pill" data-val="grab">Grab / Excu</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="spotTipInput">Note rapide (optionnel)</label>
+          <input type="text" id="spotTipInput" class="form-control" placeholder="Ex : Ouvert jusqu'à 22h, top hoodies..." />
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitSpotBtn">Ajouter à ma liste</button>
+      </form>
+
+      <div class="sheet-divider"></div>
+
+      <!-- iOS Shortcuts Accordion -->
+      <div class="accordion" id="shortcutAccordion">
+        <button type="button" class="accordion-trigger" id="shortcutAccTrigger">
+          <span>Astuce iPhone : Ajouter direct depuis Partager Maps</span>
+          <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s ease"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-body">
+          <ol>
+            <li>Ouvre l'app <strong>Raccourcis</strong> sur iPhone → crée un raccourci nommé <em>« Ajouter à HCMC »</em> et active <strong>Afficher dans la feuille de partage</strong> (Texte + URL).</li>
+            <li>Ajoute l'action <strong>Encoder l'URL</strong> sur <em>Entrée du raccourci</em>.</li>
+            <li>Ajoute <strong>Ouvrir des URL</strong> avec ton lien ci-dessous suivi directement de la variable <em>URL encodée</em>.</li>
+          </ol>
+          <button type="button" class="secondary-full-btn" id="copyShortcutUrlBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            Copier mon lien Raccourci
+          </button>
+        </div>
+      </div>
+
+      <!-- Sync Custom Spots to Other iPhone -->
+      <button type="button" class="secondary-full-btn" id="shareCustomSpotsBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+        Partager mes ajouts → autre iPhone
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTTOM TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" class="toast-action" id="toastActionBtn" style="display:none"></button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. PRELOADED DATA (EXACTLY 30 SPOTS)
+         ======================================================================== */
+      const DEFAULT_SPOTS = [
+        // 1. Malls & Répliques (5)
+        {
+          id: 'm1', category: 'malls', name: 'Marché Bến Thành',
+          tag: 'Marché touristique', dist: 'Sur place', zone: 'walk_d1',
+          address: 'Chợ Bến Thành, Lê Lợi, Phường Bến Thành, Quận 1, TP.HCM',
+          tip: "Prix gonflés le jour · mieux pour l'ambiance le soir autour",
+          mapsQuery: 'Ben Thanh Market Ho Chi Minh City'
+        },
+        {
+          id: 'm2', category: 'malls', name: 'Saigon Centre (Takashimaya)',
+          tag: 'Mall moderne', dist: '~300 m · 4 min', zone: 'walk_d1',
+          address: '65 Lê Lợi, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Clim, prix fixes, gros food court au sous-sol B2',
+          mapsQuery: 'Saigon Centre 65 Le Loi Ho Chi Minh City'
+        },
+        {
+          id: 'm3', category: 'malls', name: 'Sài Gòn Square',
+          tag: 'Mall répliques MBK', dist: '~350 m · 5 min', zone: 'walk_d1',
+          address: '81 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Quận 1, TP.HCM',
+          tip: '9h–21h · toujours négocier et comparer 2–3 stands',
+          mapsQuery: 'Saigon Square 81 Nam Ky Khoi Nghia Ho Chi Minh City'
+        },
+        {
+          id: 'm4', category: 'malls', name: 'Russian Market',
+          tag: 'Vêtements chauds', dist: '~1,2 km · 15 min', zone: 'walk_d1',
+          address: '328 Võ Văn Kiệt, Cô Giang, Quận 1, TP.HCM',
+          tip: 'Doudounes, polaires, coupe-vent & tailles EU à prix cassés',
+          mapsQuery: 'Russian Market 328 Vo Van Kiet Ho Chi Minh City'
+        },
+        {
+          id: 'm5', category: 'malls', name: 'Marché An Dong',
+          tag: 'Marché grossiste', dist: '~4 km · 15 min Grab', zone: 'grab',
+          address: '34-36 An Dương Vương, Phường 9, Quận 5, TP.HCM',
+          tip: "6h–18h · beaucoup plus local et tarifs plus doux qu'au D1",
+          mapsQuery: 'An Dong Market Ho Chi Minh City'
+        },
+
+        // 2. Streetwear & Marques Indé (12)
+        {
+          id: 's1', category: 'streetwear', name: 'AASTU',
+          tag: 'N°1 · Streetwear & cuir', dist: '~350 m · 5 min', zone: 'walk_d1',
+          address: '46 Lê Lợi, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Top rapport qualité/prix (vestes cuir) · attention taille petit',
+          mapsQuery: 'AASTU 46 Le Loi Ho Chi Minh City'
+        },
+        {
+          id: 's2', category: 'streetwear', name: 'LEVENTS®',
+          tag: 'Streetwear local', dist: '~600 m · 8 min', zone: 'walk_d1',
+          address: '139E Nguyễn Trãi, Phường Bến Thành, Quận 1, TP.HCM',
+          tip: 'Point de départ idéal pour remonter toute la rue Nguyễn Trãi',
+          mapsQuery: 'LEVENTS 139E Nguyen Trai Ho Chi Minh City'
+        },
+        {
+          id: 's3', category: 'streetwear', name: 'Compound Garment',
+          tag: 'N°5 · Multi-marques baggy', dist: '~650 m · 9 min', zone: 'walk_d1',
+          address: '158/5 Nguyễn Công Trứ, Nguyễn Thái Bình, Quận 1, TP.HCM',
+          tip: 'Balloon jeans ultra baggy, cuir & accessoires cools',
+          mapsQuery: 'Compound Garment 158/5 Nguyen Cong Tru Ho Chi Minh City'
+        },
+        {
+          id: 's4', category: 'streetwear', name: 'Gamble Worldwide',
+          tag: 'N°9 · Zips & cargos', dist: '~750 m · 10 min', zone: 'walk_d1',
+          address: '42 Tôn Thất Thiệp, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Full zips & hoodies bien placés · cargos convertibles en shorts',
+          mapsQuery: '42 Ton That Thiep Ben Nghe Ho Chi Minh City'
+        },
+        {
+          id: 's5', category: 'streetwear', name: 'The New Playground',
+          tag: 'N°4 · QG multi-marques', dist: '~900 m · 12 min', zone: 'walk_d1',
+          address: '26 Lý Tự Trọng, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Meilleure sélection de labels indé · 2e espace au Vincom B2',
+          mapsQuery: 'The New Playground 26 Ly Tu Trong Ho Chi Minh City'
+        },
+        {
+          id: 's6', category: 'streetwear', name: 'DirtyCoins',
+          tag: 'Streetwear vietnamien', dist: '~900 m · 12 min', zone: 'walk_d1',
+          address: 'Vincom Center, 72 Lê Thánh Tôn, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Gros coton, motifs vietnamiens modernes · collé à TNP',
+          mapsQuery: 'DirtyCoins Vincom Center Dong Khoi Ho Chi Minh City'
+        },
+        {
+          id: 's7', category: 'streetwear', name: 'Rue Miche',
+          tag: 'N°6 · Concept store', dist: '~1 km · 12 min', zone: 'walk_d1',
+          address: 'Union Square, 171 Đồng Khởi, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Marques créateurs pointues, accessoires & parfums',
+          mapsQuery: 'Rue Miche 171 Dong Khoi Ho Chi Minh City'
+        },
+        {
+          id: 's8', category: 'streetwear', name: 'Push Push',
+          tag: 'N°3 · Minimaliste viral', dist: '~2,8 km · 10 min Grab', zone: 'grab',
+          address: '20 Nguyễn Văn Nguyễn, Tân Định, Quận 1, TP.HCM',
+          tip: 'Super esthétique & coupes propres (un peu cher) · corner au Vincom B2',
+          mapsQuery: 'Push Push 20 Nguyen Van Nguyen Ho Chi Minh City'
+        },
+        {
+          id: 's9', category: 'streetwear', name: 'Mozaic Space',
+          tag: 'N°7 · Minimaliste', dist: '~3 km · 12 min Grab', zone: 'lvs',
+          address: '31/23 Lê Văn Sỹ, Phường 13, Quận 3, TP.HCM',
+          tip: 'Début boucle Lê Văn Sỹ · bons shorts & accessoires minimalistes',
+          mapsQuery: 'Mozaic Space 31/23 Le Van Sy Ho Chi Minh City'
+        },
+        {
+          id: 's10', category: 'streetwear', name: 'Copper Denim',
+          tag: 'N°8 · Spécialiste denim', dist: '~3,8 km · 15 min Grab', zone: 'lvs',
+          address: '351/20A Lê Văn Sỹ, Phường 13, Quận 3, TP.HCM',
+          tip: 'Coupes droites quali (moins ultra-baggy), un peu plus cher',
+          mapsQuery: 'Copper Denim 351/20A Le Van Sy Ho Chi Minh City'
+        },
+        {
+          id: 's11', category: 'streetwear', name: 'Hardy Boys',
+          tag: 'N°2 · Hoodies réversibles', dist: '~4 km · 15 min Grab', zone: 'lvs',
+          address: '386/7 Lê Văn Sỹ, Phường 14, Quận 3, TP.HCM',
+          tip: 'Top prix & accessoires · prendre 1 taille au-dessus, 2 cabines',
+          mapsQuery: 'Hardy Boys 386/7 Le Van Sy Ho Chi Minh City'
+        },
+        {
+          id: 's12', category: 'streetwear', name: 'Whose Studio',
+          tag: 'Streetwear pas cher', dist: '~4 km · 15 min Grab', zone: 'lvs',
+          address: '386/15 Lê Văn Sỹ, Phường 14, Quận 3, TP.HCM',
+          tip: 'Même ruelle que Hardy Boys · aussi un shop au 46 Nguyễn Văn Tráng D1',
+          mapsQuery: 'Whose Studio 386/15 Le Van Sy Ho Chi Minh City'
+        },
+
+        // 3. Visites & Culture (6)
+        {
+          id: 'v1', category: 'visites', name: 'Palais de la réunification',
+          tag: 'Palais historique', dist: '~750 m · 10 min', zone: 'walk_d1',
+          address: '135 Nam Kỳ Khởi Nghĩa, Phường Bến Thành, Quận 1, TP.HCM',
+          tip: '7h–18h · salles rétro années 60, bunker souterrain & hélico',
+          mapsQuery: 'Independence Palace Ho Chi Minh City'
+        },
+        {
+          id: 'v2', category: 'visites', name: 'Saigon Central Post Office',
+          tag: 'Poste coloniale', dist: '~1,1 km · 15 min', zone: 'walk_d1',
+          address: '02 Công xã Paris, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Entrée libre (15 min) + rue piétonne des libraires juste à côté',
+          mapsQuery: 'Saigon Central Post Office Ho Chi Minh City'
+        },
+        {
+          id: 'v3', category: 'visites', name: 'Musée des Vestiges de la Guerre',
+          tag: 'Musée guerre', dist: '~1,2 km · 15 min', zone: 'walk_d1',
+          address: '28 Võ Văn Tần, Võ Thị Sáu, Quận 3, TP.HCM',
+          tip: '7h30–17h30 · incontournable, éviter 13h–14h (pics groupes)',
+          mapsQuery: 'War Remnants Museum Ho Chi Minh City'
+        },
+        {
+          id: 'v4', category: 'visites', name: 'Jade Emperor Pagoda',
+          tag: 'Temple taoïste', dist: '~3,5 km · 15 min Grab', zone: 'grab',
+          address: '73 Mai Thị Lựu, Đa Kao, Quận 1, TP.HCM',
+          tip: 'Encens, statues sculptées & bassin aux tortues',
+          mapsQuery: 'Jade Emperor Pagoda Ho Chi Minh City'
+        },
+        {
+          id: 'v5', category: 'visites', name: 'Binh Tay Market',
+          tag: 'Marché Chinatown', dist: '~6,5 km · 25 min Grab', zone: 'grab',
+          address: '57A Tháp Mười, Phường 2, Quận 6, TP.HCM',
+          tip: 'Cœur de Cholon · architecture sino-vietnamienne & nouilles',
+          mapsQuery: 'Binh Tay Market Ho Chi Minh City'
+        },
+        {
+          id: 'v6', category: 'visites', name: 'Tunnels de Củ Chi',
+          tag: 'Excursion 1/2 journée', dist: '~45–60 km · 1h30+', zone: 'grab',
+          address: 'Ấp Phú Hiệp, Phú Mỹ Hưng, Củ Chi, TP.HCM',
+          tip: 'Réseau souterrain historique · idéal à faire sur une matinée',
+          mapsQuery: 'Cu Chi Tunnels Ho Chi Minh City'
+        },
+
+        // 4. Cafés, Street Food & Sorties (7)
+        {
+          id: 'o1', category: 'sorties', name: 'The Cafe Apartment',
+          tag: 'Immeuble cafés', dist: '~750 m · 10 min', zone: 'walk_d1',
+          address: '42 Nguyễn Huệ, Bến Nghé, Quận 1, TP.HCM',
+          tip: "9 étages de cafés & boutiques · top en fin d'aprèm sur balcon",
+          mapsQuery: 'The Cafe Apartment 42 Nguyen Hue Ho Chi Minh City'
+        },
+        {
+          id: 'o2', category: 'sorties', name: 'Nguyen Hue Pedestrian Plaza',
+          tag: 'Avenue piétonne', dist: '~800 m · 10 min', zone: 'walk_d1',
+          address: 'Đường Nguyễn Huệ, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Ultra animée le soir · locaux, musiciens & façades illuminées',
+          mapsQuery: 'Nguyen Hue Walking Street Ho Chi Minh City'
+        },
+        {
+          id: 'o3', category: 'sorties', name: 'Bui Vien Walking Street',
+          tag: 'Rue festive', dist: '~900 m · 12 min', zone: 'walk_d1',
+          address: 'Đường Bùi Viện, Phạm Ngũ Lão, Quận 1, TP.HCM',
+          tip: 'Néons, basses à fond & bières pas chères · à voir 1 soir',
+          mapsQuery: 'Bui Vien Walking Street Ho Chi Minh City'
+        },
+        {
+          id: 'o4', category: 'sorties', name: 'Saigon Waterbus Bạch Đằng',
+          tag: 'Bateau rivière', dist: '~1,3 km · 15 min', zone: 'walk_d1',
+          address: '10B Tôn Đức Thắng, Bến Nghé, Quận 1, TP.HCM',
+          tip: 'Prendre vers 16h30–17h30 pour le coucher de soleil sur la skyline',
+          mapsQuery: 'Bach Dang Waterbus Station Ho Chi Minh City'
+        },
+        {
+          id: 'o5', category: 'sorties', name: 'Ho Thi Ky Food Street',
+          tag: 'Street food soir', dist: '~2,5 km · 10 min Grab', zone: 'grab',
+          address: 'Hẻm 52 Hồ Thị Kỷ, Phường 1, Quận 10, TP.HCM',
+          tip: '18h–21h30 au cœur du marché aux fleurs · brochettes & fruits de mer',
+          mapsQuery: 'Ho Thi Ky Food Street Ho Chi Minh City'
+        },
+        {
+          id: 'o6', category: 'sorties', name: 'Landmark 81',
+          tag: 'Tour panoramique', dist: '~5 km · 15 min Grab', zone: 'grab',
+          address: '720A Điện Biên Phủ, Vinhomes Tân Cảng, Bình Thạnh, TP.HCM',
+          tip: 'Plus haute tour du Vietnam + grand parc au bord de la rivière',
+          mapsQuery: 'Landmark 81 Ho Chi Minh City'
+        },
+        {
+          id: 'o7', category: 'sorties', name: 'Thảo Điền',
+          tag: 'Quartier branché', dist: '~6 km · 20 min Grab', zone: 'grab',
+          address: 'Thảo Điền, TP. Thủ Đức, TP.HCM',
+          tip: 'Cafés posés en villas, concept stores, craft beer & bons restos',
+          mapsQuery: 'Thao Dien Ho Chi Minh City'
+        }
+      ];
+
+      /* ========================================================================
+         2. STATE & STORAGE
+         ======================================================================== */
+      const STORAGE_KEYS = {
+        DONE: 'hcmc_pocket_done_v1',
+        CUSTOM: 'hcmc_pocket_custom_v1',
+        THEME: 'hcmc_pocket_theme_v1'
+      };
+
+      const state = {
+        cat: 'all',
+        zone: 'all',
+        todoOnly: false,
+        search: '',
+        doneIds: new Set(),
+        customSpots: [],
+        formCat: 'streetwear',
+        formZone: 'walk_d1',
+        lastDeleted: null
+      };
+
+      function loadStorage() {
+        try {
+          const savedDone = JSON.parse(localStorage.getItem(STORAGE_KEYS.DONE) || '[]');
+          if (Array.isArray(savedDone)) state.doneIds = new Set(savedDone);
+        } catch (e) { state.doneIds = new Set(); }
+
+        try {
+          const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM) || '[]');
+          if (Array.isArray(savedCustom)) state.customSpots = savedCustom;
+        } catch (e) { state.customSpots = []; }
+
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
+        applyTheme(savedTheme);
+      }
+
+      function saveDone() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.DONE, JSON.stringify([...state.doneIds]));
+        } catch (e) {}
+      }
+
+      function saveCustom() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CUSTOM, JSON.stringify(state.customSpots));
+        } catch (e) {}
+      }
+
+      function getAllSpots() {
+        return [...state.customSpots, ...DEFAULT_SPOTS];
+      }
+
+      /* ========================================================================
+         3. THEME HANDLING
+         ======================================================================== */
+      const themeIcon = document.getElementById('themeIcon');
+      const metaThemeColor = document.getElementById('metaThemeColor');
+
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        metaThemeColor.setAttribute('content', isDark ? '#0B1120' : '#F4F5F7');
+        themeIcon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+        try { localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+
+      /* ========================================================================
+         4. CLIPBOARD & TOAST UTILITIES
+         ======================================================================== */
+      let toastTimer = null;
+      const toastEl = document.getElementById('toast');
+      const toastTextEl = document.getElementById('toastText');
+      const toastActionBtn = document.getElementById('toastActionBtn');
+
+      function showToast(message, actionLabel, actionCb, duration = 2600) {
+        clearTimeout(toastTimer);
+        toastTextEl.textContent = message;
+        if (actionLabel && typeof actionCb === 'function') {
+          toastActionBtn.textContent = actionLabel;
+          toastActionBtn.style.display = 'inline-block';
+          toastActionBtn.onclick = () => {
+            hideToast();
+            actionCb();
+          };
+        } else {
+          toastActionBtn.style.display = 'none';
+          toastActionBtn.onclick = null;
+        }
+        toastEl.classList.add('visible');
+        toastTimer = setTimeout(hideToast, duration);
+      }
+
+      function hideToast() {
+        toastEl.classList.remove('visible');
+      }
+
+      function copyToClipboard(text) {
+        return new Promise((resolve) => {
+          // Reliable fallback for Safari / iFrame contexts
+          const fallbackCopy = () => {
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = text;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.top = '-9999px';
+              document.body.appendChild(ta);
+              ta.select();
+              ta.setSelectionRange(0, 99999);
+              const ok = document.execCommand('copy');
+              document.body.removeChild(ta);
+              resolve(ok);
+            } catch (e) {
+              resolve(false);
+            }
+          };
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => resolve(true)).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+
+      /* ========================================================================
+         5. SMART GOOGLE MAPS PARSER
+         ======================================================================== */
+      function parseGoogleMapsInput(raw) {
+        const result = { name: '', address: '', url: '' };
+        if (!raw || typeof raw !== 'string') return result;
+
+        const cleaned = raw.trim();
+        // Extract Google Maps URL if present
+        const urlRegex = /(https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.[a-z.]+|www\.google\.[a-z.]+\/maps)[^\s]*)/i;
+        const urlMatch = cleaned.match(urlRegex);
+        if (urlMatch) {
+          result.url = urlMatch[1].replace(/[),.;]+$/, '');
+        } else {
+          const genericUrl = cleaned.match(/(https?:\/\/[^\s]+)/i);
+          if (genericUrl) result.url = genericUrl[1];
+        }
+
+        // Extract non-URL lines (typical Google Maps share text: "Place Name\nAddress\nhttps://maps.app.goo.gl/...")
+        const lines = cleaned
+          .split(/\r?\n/)
+          .map(l => l.replace(urlRegex, '').trim())
+          .filter(l => l.length > 0 && !/^https?:\/\//i.test(l));
+
+        if (lines.length >= 1) {
+          result.name = lines[0].replace(/^["«]|["»]$/g, '').trim();
+        }
+        if (lines.length >= 2) {
+          result.address = lines.slice(1).join(', ').trim();
+        }
+
+        // If no name found in text lines, try decoding from full Google Maps URL
+        if (!result.name && result.url) {
+          try {
+            const placeMatch = result.url.match(/\/maps\/place\/([^/@?]+)/i);
+            if (placeMatch && placeMatch[1]) {
+              result.name = decodeURIComponent(placeMatch[1].replace(/\+/g, ' ')).trim();
+            } else {
+              const u = new URL(result.url);
+              const q = u.searchParams.get('q') || u.searchParams.get('query');
+              if (q && !/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(q)) {
+                result.name = q.trim();
+              }
+            }
+          } catch (e) {}
+        }
+
+        return result;
+      }
+
+      /* ========================================================================
+         6. RENDERING
+         ======================================================================== */
+      const CAT_COLORS = {
+        streetwear: 'var(--cat-streetwear)',
+        malls: 'var(--cat-malls)',
+        visites: 'var(--cat-visites)',
+        sorties: 'var(--cat-sorties)'
+      };
+
+      const ZONE_LABELS = {
+        all: 'Depuis Bến Thành',
+        walk_d1: 'À pied (District 1)',
+        lvs: 'Boucle Grab Lê Văn Sỹ',
+        grab: 'Grab / Excursion'
+      };
+
+      function getMapsHref(spot) {
+        if (spot.mapsUrl && /^https?:\/\//i.test(spot.mapsUrl)) {
+          return spot.mapsUrl;
+        }
+        const q = spot.mapsQuery || spot.address || `${spot.name} Ho Chi Minh City`;
+        return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function render() {
+        const allSpots = getAllSpots();
+
+        // Update progress pill
+        const totalCount = allSpots.length;
+        const doneCount = allSpots.filter(s => state.doneIds.has(s.id)).length;
+        document.getElementById('progressPill').textContent = `${doneCount} / ${totalCount} faits`;
+
+        // Update custom category pill visibility & badge
+        const customPill = document.getElementById('customCatPill');
+        const customBadge = document.getElementById('customCountBadge');
+        if (state.customSpots.length > 0) {
+          customPill.style.display = 'inline-flex';
+          customBadge.textContent = state.customSpots.length;
+        } else {
+          customPill.style.display = 'none';
+          if (state.cat === 'custom') {
+            state.cat = 'all';
+            syncFilterUI();
+          }
+        }
+
+        // Filter spots
+        const q = state.search.trim().toLowerCase();
+        const filtered = allSpots.filter(spot => {
+          if (state.cat === 'custom' && !spot.isCustom) return false;
+          if (state.cat !== 'all' && state.cat !== 'custom' && spot.category !== state.cat) return false;
+          if (state.zone !== 'all' && spot.zone !== state.zone) return false;
+          if (state.todoOnly && state.doneIds.has(spot.id)) return false;
+          if (q) {
+            const hay = `${spot.name} ${spot.tag || ''} ${spot.address || ''} ${spot.tip || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('visibleCountLabel').textContent =
+          `${filtered.length} spot${filtered.length > 1 ? 's' : ''}`;
+        document.getElementById('activeZoneHint').textContent = ZONE_LABELS[state.zone] || '';
+
+        const grid = document.getElementById('cardsGrid');
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <h3>Aucun spot trouvé</h3>
+              <p>Essaie de changer de filtre ou d'ajouter un nouveau spot avec le bouton +.</p>
+              <button type="button" class="btn-reset" id="resetFiltersBtn">Réinitialiser les filtres</button>
+            </div>
+          `;
+          const resetBtn = document.getElementById('resetFiltersBtn');
+          if (resetBtn) {
+            resetBtn.onclick = () => {
+              state.cat = 'all';
+              state.zone = 'all';
+              state.todoOnly = false;
+              state.search = '';
+              document.getElementById('searchInput').value = '';
+              document.getElementById('searchClearBtn').classList.remove('visible');
+              syncFilterUI();
+              render();
+            };
+          }
+          return;
+        }
+
+        grid.innerHTML = filtered.map(spot => {
+          const isDone = state.doneIds.has(spot.id);
+          const catColor = CAT_COLORS[spot.category] || 'var(--cat-custom)';
+          const mapsHref = getMapsHref(spot);
+          const copyAddr = spot.address || spot.name;
+          const distText = spot.dist || (spot.zone === 'walk_d1' ? 'À pied D1' : spot.zone === 'lvs' ? 'Boucle LVS' : 'Grab');
+
+          return `
+            <article class="card ${isDone ? 'is-done' : ''}" data-id="${escapeHtml(spot.id)}">
+              <div class="card-top">
+                <button type="button" class="check-btn" data-action="toggle" data-id="${escapeHtml(spot.id)}" aria-label="${isDone ? 'Marquer comme à faire' : 'Marquer comme fait'}">
+                  <span class="check-circle">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </button>
+                <div class="card-body">
+                  <div class="card-title-row">
+                    <div class="card-title-wrap">
+                      <h2 class="card-name">${escapeHtml(spot.name)}</h2>
+                      ${spot.tag ? `<span class="tag-pill tag-${escapeHtml(spot.category)}">${escapeHtml(spot.tag)}</span>` : ''}
+                    </div>
+                    ${spot.isCustom ? `
+                      <button type="button" class="delete-btn" data-action="delete" data-id="${escapeHtml(spot.id)}" aria-label="Supprimer ce spot" title="Supprimer">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                      </button>
+                    ` : ''}
+                  </div>
+                  <div class="card-meta">
+                    <span class="cat-dot" style="background:${catColor}"></span>
+                    <span class="dist-pill">${escapeHtml(distText)}</span>
+                    ${spot.isCustom ? `<span class="custom-badge">Perso</span>` : ''}
+                  </div>
+                  ${spot.tip ? `<p class="card-tip">${escapeHtml(spot.tip)}</p>` : ''}
+                </div>
+              </div>
+              <div class="card-actions">
+                <a class="btn-action btn-maps" href="${escapeHtml(mapsHref)}" target="_blank" rel="noopener">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Google Maps
+                </a>
+                <button type="button" class="btn-action btn-copy" data-action="copy" data-addr="${escapeHtml(copyAddr)}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  Copier (Grab)
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function syncFilterUI() {
+        document.querySelectorAll('#catRow .cat-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.cat === state.cat);
+        });
+        document.querySelectorAll('#zoneRow .zone-pill').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.zone === state.zone);
+        });
+        const todoBtn = document.getElementById('todoToggleBtn');
+        todoBtn.classList.toggle('active', state.todoOnly);
+        todoBtn.setAttribute('aria-pressed', String(state.todoOnly));
+      }
+
+      /* ========================================================================
+         7. MODAL (ADD / EDIT SPOT)
+         ======================================================================== */
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const sheetTitle = document.getElementById('sheetTitle');
+      const submitSpotBtn = document.getElementById('submitSpotBtn');
+      const editSpotIdInput = document.getElementById('editSpotId');
+      const parsedMapsUrlInput = document.getElementById('parsedMapsUrl');
+      const rawPasteInput = document.getElementById('rawPasteInput');
+      const parsedStatus = document.getElementById('parsedStatus');
+      const spotNameInput = document.getElementById('spotNameInput');
+      const spotAddressInput = document.getElementById('spotAddressInput');
+      const spotTipInput = document.getElementById('spotTipInput');
+
+      function setFormPickers(cat, zone) {
+        state.formCat = cat || 'streetwear';
+        state.formZone = zone || 'walk_d1';
+        document.querySelectorAll('#formCatPicker .pick-pill').forEach(b => {
+          b.classList.toggle('selected', b.dataset.val === state.formCat);
+        });
+        document.querySelectorAll('#formZonePicker .pick-pill').forEach(b => {
+          b.classList.toggle('selected', b.dataset.val === state.formZone);
+        });
+      }
+
+      function openModal(prefill = null) {
+        editSpotIdInput.value = '';
+        parsedMapsUrlInput.value = '';
+        rawPasteInput.value = '';
+        spotNameInput.value = '';
+        spotAddressInput.value = '';
+        spotTipInput.value = '';
+        parsedStatus.classList.remove('visible');
+        parsedStatus.textContent = '';
+
+        if (prefill && prefill.editSpot) {
+          const s = prefill.editSpot;
+          sheetTitle.textContent = 'Modifier le spot';
+          submitSpotBtn.textContent = 'Enregistrer';
+          editSpotIdInput.value = s.id;
+          parsedMapsUrlInput.value = s.mapsUrl || '';
+          rawPasteInput.value = s.mapsUrl || '';
+          spotNameInput.value = s.name || '';
+          spotAddressInput.value = s.address || '';
+          spotTipInput.value = s.tip || '';
+          setFormPickers(s.category, s.zone);
+        } else {
+          sheetTitle.textContent = 'Ajouter un spot';
+          submitSpotBtn.textContent = 'Ajouter à ma liste';
+          const defaultCat = (state.cat !== 'all' && state.cat !== 'custom') ? state.cat : 'streetwear';
+          const defaultZone = state.zone !== 'all' ? state.zone : 'walk_d1';
+          setFormPickers(prefill?.cat || defaultCat, prefill?.zone || defaultZone);
+
+          if (prefill && prefill.mapsUrl) {
+            parsedMapsUrlInput.value = prefill.mapsUrl;
+            rawPasteInput.value = prefill.mapsUrl;
+            parsedStatus.textContent = 'Lien Google Maps détecté — ajoute juste le nom !';
+            parsedStatus.classList.add('visible');
+          }
+        }
+
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+
+        if (prefill && prefill.focusName) {
+          setTimeout(() => spotNameInput.focus(), 280);
+        }
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function applyParsedText(text) {
+        const parsed = parseGoogleMapsInput(text);
+        if (parsed.url) parsedMapsUrlInput.value = parsed.url;
+        if (parsed.name && !spotNameInput.value.trim()) spotNameInput.value = parsed.name;
+        if (parsed.address && !spotAddressInput.value.trim()) spotAddressInput.value = parsed.address;
+
+        if (parsed.url || parsed.name) {
+          const parts = [];
+          if (parsed.name) parts.push(`Nom : ${parsed.name}`);
+          if (parsed.url) parts.push('Lien Maps OK');
+          parsedStatus.textContent = 'Détecté → ' + parts.join(' · ');
+          parsedStatus.classList.add('visible');
+        } else {
+          parsedStatus.classList.remove('visible');
+        }
+      }
+
+      /* ========================================================================
+         8. URL PARAMETERS: ?add=... (iOS SHARE SHEET) & ?import=... (SYNC)
+         ======================================================================== */
+      function encodeBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function decodeBase64Utf8(b64) {
+        const padded = b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4);
+        const bin = atob(padded);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function handleUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const cleanUrl = () => {
+          try {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          } catch (e) {}
+        };
+
+        // 1. Handle ?import=... (Sync from another iPhone)
+        const importPayload = params.get('import');
+        if (importPayload) {
+          cleanUrl();
+          try {
+            const decoded = JSON.parse(decodeBase64Utf8(importPayload));
+            if (Array.isArray(decoded)) {
+              let addedCount = 0;
+              decoded.forEach(item => {
+                if (!item || !item.name) return;
+                const exists = state.customSpots.some(
+                  s => (s.mapsUrl && item.mapsUrl && s.mapsUrl === item.mapsUrl) ||
+                       s.name.toLowerCase() === item.name.toLowerCase()
+                );
+                if (!exists) {
+                  state.customSpots.unshift({
+                    id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    isCustom: true,
+                    category: ['streetwear', 'malls', 'visites', 'sorties'].includes(item.category) ? item.category : 'streetwear',
+                    zone: ['walk_d1', 'lvs', 'grab'].includes(item.zone) ? item.zone : 'walk_d1',
+                    name: String(item.name).slice(0, 80),
+                    tag: 'Ajout perso',
+                    dist: item.zone === 'walk_d1' ? 'À pied D1' : item.zone === 'lvs' ? 'Boucle LVS' : 'Grab',
+                    address: String(item.address || '').slice(0, 140),
+                    tip: String(item.tip || '').slice(0, 160),
+                    mapsUrl: String(item.mapsUrl || ''),
+                    mapsQuery: String(item.mapsQuery || item.name)
+                  });
+                  addedCount++;
+                }
+              });
+              if (addedCount > 0) {
+                saveCustom();
+                render();
+                showToast(`${addedCount} spot${addedCount > 1 ? 's' : ''} importé${addedCount > 1 ? 's' : ''} !`);
+              } else {
+                showToast('Tous ces spots sont déjà dans ta liste.');
+              }
+            }
+          } catch (e) {
+            showToast('Lien de partage invalide.');
+          }
+          return;
+        }
+
+        // 2. Handle ?add=... / ?url=... / ?text=... (iOS Share Sheet Shortcut)
+        const incoming = params.get('add') || params.get('url') || params.get('text');
+        const catParam = params.get('cat');
+        const validCat = ['streetwear', 'malls', 'visites', 'sorties'].includes(catParam) ? catParam : 'sorties';
+
+        if (incoming && incoming.trim()) {
+          cleanUrl();
+          const parsed = parseGoogleMapsInput(incoming);
+
+          if (parsed.name && parsed.url) {
+            // Auto-add immediately!
+            const newSpot = {
+              id: 'c_' + Date.now(),
+              isCustom: true,
+              category: validCat,
+              zone: 'walk_d1',
+              name: parsed.name,
+              tag: 'Ajout Maps',
+              dist: 'Spot perso',
+              address: parsed.address || parsed.name,
+              tip: '',
+              mapsUrl: parsed.url,
+              mapsQuery: parsed.name
+            };
+            state.customSpots.unshift(newSpot);
+            saveCustom();
+            render();
+            showToast(
+              `Spot ajouté : ${newSpot.name}`,
+              'Modifier',
+              () => openModal({ editSpot: newSpot }),
+              5000
+            );
+          } else if (parsed.url) {
+            // Bare short link (e.g. maps.app.goo.gl/xyz) -> open sheet & focus Name
+            openModal({ mapsUrl: parsed.url, cat: validCat, focusName: true });
+          } else {
+            // Plain text fallback
+            openModal({ cat: validCat, focusName: true });
+            rawPasteInput.value = incoming;
+            applyParsedText(incoming);
+          }
+        }
+      }
+
+      /* ========================================================================
+         9. EVENT LISTENERS
+         ======================================================================== */
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme');
+        applyTheme(cur === 'dark' ? 'light' : 'dark');
+      });
+
+      // Search toggle & input
+      const searchToggleBtn = document.getElementById('searchToggleBtn');
+      const searchWrap = document.getElementById('searchWrap');
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+
+      searchToggleBtn.addEventListener('click', () => {
+        const isOpen = searchWrap.classList.toggle('open');
+        searchToggleBtn.classList.toggle('active', isOpen);
+        if (isOpen) {
+          setTimeout(() => searchInput.focus(), 120);
+        } else {
+          state.search = '';
+          searchInput.value = '';
+          searchClearBtn.classList.remove('visible');
+          render();
+        }
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        searchClearBtn.classList.toggle('visible', state.search.length > 0);
+        render();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        searchInput.focus();
+        render();
+      });
+
+      // Category pills
+      document.getElementById('catRow').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        state.cat = btn.dataset.cat;
+        syncFilterUI();
+        render();
+      });
+
+      // Zone pills
+      document.getElementById('zoneRow').addEventListener('click', (e) => {
+        const btn = e.target.closest('.zone-pill');
+        if (!btn) return;
+        state.zone = btn.dataset.zone;
+        syncFilterUI();
+        render();
+      });
+
+      // "À faire" toggle
+      document.getElementById('todoToggleBtn').addEventListener('click', () => {
+        state.todoOnly = !state.todoOnly;
+        syncFilterUI();
+        render();
+      });
+
+      // Card actions delegation (checkbox, copy, delete)
+      document.getElementById('cardsGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+
+        const action = btn.dataset.action;
+        if (action === 'toggle') {
+          const id = btn.dataset.id;
+          if (state.doneIds.has(id)) {
+            state.doneIds.delete(id);
+          } else {
+            state.doneIds.add(id);
+          }
+          saveDone();
+          render();
+        } else if (action === 'copy') {
+          const addr = btn.dataset.addr;
+          copyToClipboard(addr).then(() => {
+            showToast('Adresse copiée pour Grab !');
+          });
+        } else if (action === 'delete') {
+          const id = btn.dataset.id;
+          const idx = state.customSpots.findIndex(s => s.id === id);
+          if (idx !== -1) {
+            const removed = state.customSpots.splice(idx, 1)[0];
+            state.lastDeleted = { spot: removed, index: idx };
+            saveCustom();
+            render();
+            showToast(`« ${removed.name} » supprimé`, 'Annuler', () => {
+              if (state.lastDeleted) {
+                state.customSpots.splice(state.lastDeleted.index, 0, state.lastDeleted.spot);
+                state.lastDeleted = null;
+                saveCustom();
+                render();
+              }
+            }, 4000);
+          }
+        }
+      });
+
+      // Modal open / close
+      document.getElementById('openAddModalBtn').addEventListener('click', () => openModal());
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      // Paste from clipboard button
+      document.getElementById('pasteMapsBtn').addEventListener('click', async () => {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          try {
+            const text = await navigator.clipboard.readText();
+            if (text && text.trim()) {
+              rawPasteInput.value = text;
+              applyParsedText(text);
+              showToast('Collé depuis Google Maps !');
+            } else {
+              rawPasteInput.focus();
+              showToast('Presse-papier vide — colle manuellement.');
+            }
+          } catch (err) {
+            rawPasteInput.focus();
+            showToast('Colle directement dans le champ ci-dessous.');
+          }
+        } else {
+          rawPasteInput.focus();
+          showToast('Colle directement dans le champ ci-dessous.');
+        }
+      });
+
+      rawPasteInput.addEventListener('input', (e) => applyParsedText(e.target.value));
+
+      // Form category & zone pickers
+      document.getElementById('formCatPicker').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pick-pill');
+        if (!btn) return;
+        setFormPickers(btn.dataset.val, state.formZone);
+      });
+
+      document.getElementById('formZonePicker').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pick-pill');
+        if (!btn) return;
+        setFormPickers(state.formCat, btn.dataset.val);
+      });
+
+      // Form submit (Add or Edit)
+      document.getElementById('spotForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = spotNameInput.value.trim();
+        if (!name) {
+          spotNameInput.focus();
+          return;
+        }
+
+        const editId = editSpotIdInput.value;
+        const address = spotAddressInput.value.trim() || name;
+        const tip = spotTipInput.value.trim();
+        const mapsUrl = parsedMapsUrlInput.value.trim();
+        const distLabel = state.formZone === 'walk_d1' ? 'À pied D1' : state.formZone === 'lvs' ? 'Boucle LVS' : 'Grab';
+
+        if (editId) {
+          const target = state.customSpots.find(s => s.id === editId);
+          if (target) {
+            target.name = name;
+            target.address = address;
+            target.tip = tip;
+            target.category = state.formCat;
+            target.zone = state.formZone;
+            target.dist = distLabel;
+            if (mapsUrl) target.mapsUrl = mapsUrl;
+          }
+          saveCustom();
+          closeModal();
+          render();
+          showToast('Spot mis à jour !');
+        } else {
+          const newSpot = {
+            id: 'c_' + Date.now(),
+            isCustom: true,
+            category: state.formCat,
+            zone: state.formZone,
+            name,
+            tag: 'Ajout perso',
+            dist: distLabel,
+            address,
+            tip,
+            mapsUrl,
+            mapsQuery: `${name} Ho Chi Minh City`
+          };
+          state.customSpots.unshift(newSpot);
+          saveCustom();
+          closeModal();
+          render();
+          showToast(`Spot ajouté : ${name}`);
+        }
+      });
+
+      // Accordion toggle
+      document.getElementById('shortcutAccTrigger').addEventListener('click', () => {
+        document.getElementById('shortcutAccordion').classList.toggle('open');
+      });
+
+      // Copy Shortcut URL
+      document.getElementById('copyShortcutUrlBtn').addEventListener('click', () => {
+        const baseUrl = `${window.location.origin}${window.location.pathname}?add=`;
+        copyToClipboard(baseUrl).then(() => {
+          showToast('Lien Raccourci copié !');
+        });
+      });
+
+      // Share custom spots to another iPhone
+      document.getElementById('shareCustomSpotsBtn').addEventListener('click', async () => {
+        if (state.customSpots.length === 0) {
+          showToast('Ajoute au moins 1 spot perso avant de partager.');
+          return;
+        }
+        const compact = state.customSpots.map(s => ({
+          name: s.name,
+          category: s.category,
+          zone: s.zone,
+          address: s.address,
+          tip: s.tip,
+          mapsUrl: s.mapsUrl
+        }));
+        const encoded = encodeBase64Utf8(JSON.stringify(compact));
+        const shareUrl = `${window.location.origin}${window.location.pathname}?import=${encoded}`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'Mes spots HCMC Pocket',
+              text: `${compact.length} spot(s) à ajouter sur HCMC Pocket`,
+              url: shareUrl
+            });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+        copyToClipboard(shareUrl).then(() => {
+          showToast('Lien de synchro copié ! Envoie-le sur l’autre iPhone.');
+        });
+      });
+
+      /* ========================================================================
+         10. INIT
+         ======================================================================== */
+      loadStorage();
+      render();
+      handleUrlParams();
+    })();
+  </script>
+</body>
+</html>
